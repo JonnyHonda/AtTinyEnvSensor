@@ -164,17 +164,17 @@ before relying on them, and bridge the split with a short wire if needed.
 
 | Part | Holes | Notes |
 |---|---|---|
-| ATtiny85 | pins 1–4 in f5–f8, pins 8–5 in e5–e8 | Straddles the centre gap, notch to the left, pin 1 at f5 |
-| Wire | a5 → top + | VCC (pin 8) |
-| C2 100 nF | b5 → top − | As close to the chip as possible |
-| Wire | h8 → top − | GND (pin 4) |
+| ATtiny85 | pins 1–4 in f7–f10, pins 8–5 in e7–e10 | Straddles the centre gap, notch to the left, pin 1 at f7 |
+| Wire | a7 → top + | VCC (pin 8) |
+| C2 100 nF | b7 → top − | As close to the chip as possible |
+| Wire | h10 → top − | GND (pin 4) |
 | C1 10 µF | across the top rails, column 3 | |
 | Battery leads | red → top +, black → top − | Holder switch in the red lead |
 | GY-21 or SHT40 | VIN c14, GND c15, SCL c16, SDA c17 | Wires a14 → top +, a15 → top − |
-| Wire | b16 → b6 | SCL (PB2) |
-| Wire | b17 → b8 | SDA (PB0) |
+| Wire | b16 → b8 | SCL (PB2) |
+| Wire | b17 → b10 | SDA (PB0) |
 | STX882 | VCC c21, DATA c22, GND c23 | Wires a21 → top +, a23 → top − |
-| Wire | b22 → b7 | DATA (PB1) |
+| Wire | b22 → b9 | DATA (PB1) |
 | Antenna | STX882 ANT pad | 17.3 cm wire |
 
 The ISP pins are free holes on the chip's columns, so you can reprogram with
@@ -183,10 +183,10 @@ jumper wires without moving anything (for an Arduino Nano, see
 
 | ISP | Hole |
 |---|---|
-| RESET | j5 |
-| SCK | d6 |
-| MISO | d7 |
-| MOSI | d8 |
+| RESET | j7 |
+| SCK | d8 |
+| MISO | d9 |
+| MOSI | d10 |
 | VCC / GND | top + / top − |
 
 Take the batteries out (or switch them off) while the programmer is connected.

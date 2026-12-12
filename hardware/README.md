@@ -11,6 +11,7 @@ EasyEDA Pro. Both match the drawing in [Future plans](../docs/future-plans.md#sc
 | `sensor-node-kicad.zip` | The two files above, zipped for import |
 | `gen_schematic.py` | Generates the KiCad schematic. Its `PARTS` table is the circuit |
 | `gen_eagle.py` | Generates the EAGLE schematic from the same table |
+| `gen_breadboard.py` | Generates `docs/images/breadboard-layout.svg`, the [breadboard test rig](../docs/wiring.md#breadboard-test-rig-node-and-receiver-together) drawing. Run `python3 hardware/gen_breadboard.py` |
 
 ## Board
 

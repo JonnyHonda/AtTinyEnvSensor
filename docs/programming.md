@@ -80,10 +80,10 @@ wire the Nano to these holes:
 
 | Nano | Breadboard hole | ATtiny85 |
 |---|---|---|
-| D10 | j5 | 1 RESET |
-| D11 | d8 | 5 MOSI (PB0) |
-| D12 | d7 | 6 MISO (PB1) |
-| D13 | d6 | 7 SCK (PB2) |
+| D10 | j7 | 1 RESET |
+| D11 | d10 | 5 MOSI (PB0) |
+| D12 | d9 | 6 MISO (PB1) |
+| D13 | d8 | 7 SCK (PB2) |
 | 5V | top + rail | 8 VCC |
 | GND | top − rail | 4 GND |
 
@@ -113,6 +113,43 @@ PLATFORMIO_BUILD_FLAGS="-DNODE_ID=1" pio run -t upload
 The transmitter chirps during upload, which is harmless. If avrdude reports a
 device signature of `0x000000`, check the four signal wires and the capacitor
 first.
+
+#### If avrdude can't sync with ArduinoISP
+
+With recent avrdude (8.x), uploads through ArduinoISP can fail even with the
+capacitor fitted:
+
+```
+Error: protocol expects OK byte 0x10 but got 0x14
+Error: cannot obtain SW version
+```
+
+avrdude pulses DTR when it opens the port and gets out of step with
+ArduinoISP. Holding the port open in the background keeps DTR steady, so
+avrdude opens it cleanly:
+
+```sh
+stty -F /dev/ttyUSB0 19200 -hupcl
+(exec 3</dev/ttyUSB0; sleep 90) &
+sleep 2
+PLATFORMIO_BUILD_FLAGS="-DNODE_ID=1" pio run -t upload
+```
+
+The background job closes the port after 90 seconds. Use the same trick for
+`pio run -t fuses`.
+
+#### Pitfalls
+
+- **Keep the Nano off the breadboard.** Use female-to-male jumper wires. If it
+  sits in the breadboard sideways or not across the centre gap, the strips
+  join its pins together (for example D11 to D12 and 5V to GND). The Nano
+  then reset-loops and its USB keeps dropping out.
+- **Check the polarity before fitting the chip.** With the chip out and the
+  Nano plugged in, measure from e7 (pin 8) to f10 (pin 4): it must read
+  +5 V. A reversed supply ruins an ATtiny85 within seconds, and the damaged
+  chip then shorts the supply even when wired correctly.
+- **Use the right reset pin.** j7 goes to **D10**. The Nano's own **RST** pins
+  only take the 10 µF capacitor.
 
 ## SparkFun Tiny AVR Programmer
 
