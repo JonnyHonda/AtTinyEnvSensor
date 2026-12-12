@@ -138,6 +138,110 @@ To use a different GPIO, change `RX_PIN` in `receiver/src/main.cpp`. Avoid the
 ESP32's strapping pins (0, 2, 12, 15) and the flash pins (6–11). GPIO4, GPIO5,
 GPIO18 and GPIO19 are safe choices.
 
+## Breadboard test rig (node and receiver together)
+
+One full-size (830-point, 63-column) breadboard holds a complete sensor node and
+the receiver's radio, so you can test the whole link on the bench before
+building the stripboard.
+
+![Breadboard layout](images/breadboard-layout.svg)
+
+Columns are numbered 1–63 from the left and rows a–j from the top. The node
+uses columns 1–30, the receiver columns 35–63.
+
+The two power supplies are kept apart:
+
+| Rails | Supply | Used by |
+|---|---|---|
+| Top + / − | 2×AA battery (~3 V) | Sensor node |
+| Bottom + / − | ESP32 3V3 and GND | Receiver |
+
+On some breadboards the rails are split halfway along, which can leave the
+optional links (columns 32/33) cut off from one side. Check with a meter
+before relying on them, and bridge the split with a short wire if needed.
+
+### Sensor node (columns 1–30)
+
+| Part | Holes | Notes |
+|---|---|---|
+| ATtiny85 | pins 1–4 in f5–f8, pins 8–5 in e5–e8 | Straddles the centre gap, notch to the left, pin 1 at f5 |
+| Wire | a5 → top + | VCC (pin 8) |
+| C2 100 nF | b5 → top − | As close to the chip as possible |
+| Wire | h8 → top − | GND (pin 4) |
+| C1 10 µF | across the top rails, column 3 | |
+| Battery leads | red → top +, black → top − | Holder switch in the red lead |
+| GY-21 or SHT40 | VIN c14, GND c15, SCL c16, SDA c17 | Wires a14 → top +, a15 → top − |
+| Wire | b16 → b6 | SCL (PB2) |
+| Wire | b17 → b8 | SDA (PB0) |
+| STX882 | VCC c21, DATA c22, GND c23 | Wires a21 → top +, a23 → top − |
+| Wire | b22 → b7 | DATA (PB1) |
+| Antenna | STX882 ANT pad | 17.3 cm wire |
+
+The ISP pins are free holes on the chip's columns, so you can reprogram with
+jumper wires without moving anything:
+
+| ISP | Hole |
+|---|---|
+| RESET | j5 |
+| SCK | d6 |
+| MISO | d7 |
+| MOSI | d8 |
+| VCC / GND | top + / top − |
+
+Take the batteries out (or switch them off) while the programmer is connected.
+
+### Receiver (columns 35–63)
+
+The ESP32 dev board stays off the breadboard. Most are too wide to leave any
+free holes beside their pins. Join it with three female-to-male jumper wires.
+
+| Part | Holes | Notes |
+|---|---|---|
+| RXB6 | ANT g50, GND g51, GND g52, VCC g53, VCC g54, DATA g55, DATA g56, GND g57 | Module standing upright |
+| Wire | j51 → bottom − | GND |
+| Wire | j53 → bottom + | VCC |
+| Antenna | i50 | 17.3 cm wire, straight in to the ANT column |
+| C3 10 µF (optional) | across the bottom rails, column 46 | Smooths the ESP32's 3V3 for the receiver |
+| ESP32 3V3 | bottom + | |
+| ESP32 GND | bottom − | |
+| ESP32 GPIO4 | j55 | Receiver DATA |
+
+For an SRX882, plug it in at the same place and wire VCC, GND and DATA by its
+labels, plus **CS → bottom +** (see [SRX882](#srx882)).
+
+The pin orders shown for the modules are the common ones, but they vary
+between batches. Plug each module in, then wire it by the labels printed on
+the board.
+
+### Optional power links
+
+Two links from column 32/33 top rails to the bottom rails (dashed in the
+drawing) run the node off the ESP32's 3V3, so you don't need batteries for a
+quick test. Fit both or neither.
+
+- Never fit them with batteries in. The cells and the ESP32 regulator would
+  fight.
+- Never fit them with a USBasp set to 5 V connected. It would feed 5 V into
+  the ESP32's 3V3 pin.
+- The battery reading the node reports will be the ESP32's 3.3 V, not a
+  battery voltage.
+
+### Using it
+
+1. Flash the receiver as usual and open the serial monitor.
+2. Flash the node (`-DNODE_ID=...`), then power it from the batteries or the
+   links.
+3. A `node N:` line should appear within a few seconds of power-up, then every
+   ~5 minutes.
+
+The transmitter and receiver are only a few centimetres apart. The RXB6 copes
+with this, but if frames are missed, take the antenna off the STX882 or point
+the two antennas away from each other. Keep the ESP32 away from the RXB6, as
+its WiFi can drown out weak signals.
+
+For the loopback test (`pio run -e loopback`), pull the RXB6's DATA wire off
+GPIO4 before fitting the GPIO5 → GPIO4 jumper, so the two outputs don't fight.
+
 ## Antennas
 
 A straight 17.3 cm piece of solid-core wire (a quarter wavelength at 433.92 MHz)

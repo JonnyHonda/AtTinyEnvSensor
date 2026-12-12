@@ -29,7 +29,7 @@ schematic files and footprints.
 |---|---|---|
 | 1 | [Parts](docs/parts.md) | Bill of materials and UK shopping list |
 | 2 | [Sensors](docs/sensors.md) | SHT40 vs HTU21D (GY-21), which firmware to build, board notes, troubleshooting |
-| 3 | [Wiring](docs/wiring.md) | Schematics, stripboard layout, receiver wiring (RXB6/SRX882), antennas |
+| 3 | [Wiring](docs/wiring.md) | Schematics, stripboard layout, receiver wiring (RXB6/SRX882), breadboard test rig, antennas |
 | 4 | [Programming the ATtiny85](docs/programming.md) | USBasp, ArduinoISP and SparkFun programmer wiring, troubleshooting |
 | 5 | [Building and flashing](docs/building.md) | Build options, node IDs, battery calibration, receiver setup, Home Assistant, loopback and decoder tests |
 | 6 | [Power budget](docs/power.md) | Battery life estimate, tuning, measuring sleep current |
