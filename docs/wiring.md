@@ -178,7 +178,8 @@ before relying on them, and bridge the split with a short wire if needed.
 | Antenna | STX882 ANT pad | 17.3 cm wire |
 
 The ISP pins are free holes on the chip's columns, so you can reprogram with
-jumper wires without moving anything:
+jumper wires without moving anything (for an Arduino Nano, see
+[Arduino Nano on the breadboard test rig](programming.md#arduino-nano-on-the-breadboard-test-rig)):
 
 | ISP | Hole |
 |---|---|

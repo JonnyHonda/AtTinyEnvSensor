@@ -72,6 +72,48 @@ Easiest is a bare chip on a breadboard with a 100 nF capacitor across pins 8 and
        -b$UPLOAD_SPEED
    ```
 
+### Arduino Nano on the breadboard test rig
+
+To program the chip in place on the
+[breadboard test rig](wiring.md#breadboard-test-rig-node-and-receiver-together),
+wire the Nano to these holes:
+
+| Nano | Breadboard hole | ATtiny85 |
+|---|---|---|
+| D10 | j5 | 1 RESET |
+| D11 | d8 | 5 MOSI (PB0) |
+| D12 | d7 | 6 MISO (PB1) |
+| D13 | d6 | 7 SCK (PB2) |
+| 5V | top + rail | 8 VCC |
+| GND | top − rail | 4 GND |
+
+- **Take the batteries out** or switch them off first.
+- **Don't fit the optional power links.** The Nano puts 5 V on the top rail,
+  and the links would carry it into the ESP32's 3V3 pin.
+- A GY-21 and the STX882 are fine at 5 V. A bare SHT40 is only rated to
+  3.6 V, so unplug it while programming.
+
+Nano-specific notes:
+
+- Most clone Nanos need **Processor → "ATmega328P (Old Bootloader)"** in the
+  Arduino IDE to upload ArduinoISP.
+- Clones with a CH340 USB chip appear as `/dev/ttyUSB0`. Check with
+  `ls /dev/ttyUSB*` and set `upload_port` to match.
+- The 10 µF capacitor goes between the Nano's **RST** and **GND** pins. Remove
+  it when you want to upload a new sketch to the Nano itself.
+
+Then set the fuses once on a new chip and upload:
+
+```sh
+cd sensor-node
+pio run -t fuses
+PLATFORMIO_BUILD_FLAGS="-DNODE_ID=1" pio run -t upload
+```
+
+The transmitter chirps during upload, which is harmless. If avrdude reports a
+device signature of `0x000000`, check the four signal wires and the capacitor
+first.
+
 ## SparkFun Tiny AVR Programmer
 
 Plug the chip into its socket and set `upload_protocol = usbtiny` in
