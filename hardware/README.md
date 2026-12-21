@@ -12,7 +12,7 @@ EasyEDA Pro. Both match the drawing in [Future plans](../docs/future-plans.md#sc
 | `gen_schematic.py` | Generates the KiCad schematic. Its `PARTS` table is the circuit |
 | `gen_eagle.py` | Generates the EAGLE schematic from the same table |
 | `gen_breadboard.py` | Generates `docs/images/breadboard-layout.svg`, the [breadboard test rig](../docs/wiring.md#breadboard-test-rig-node-and-receiver-together) drawing. Run `python3 hardware/gen_breadboard.py` |
-| `gen_programmer.py` | Generates `docs/images/programmer-stripboard.svg`, the [stripboard programmer](../docs/programming.md#stripboard-programmer-attiny85-and-attiny84) for ATtiny85 and ATtiny84. Run `python3 hardware/gen_programmer.py` |
+| `gen_programmer.py` | Generates `docs/images/programmer-stripboard.svg`, the [stripboard programmer](../docs/programming.md#stripboard-programmer-attiny85-and-attiny84): an Arduino Nano with ATtiny85 and ATtiny84 sockets. It also checks every ISP pin lands on the right strip. Run `python3 hardware/gen_programmer.py` |
 
 ## Board
 

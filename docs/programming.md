@@ -162,98 +162,121 @@ The background job closes the port after 90 seconds. Use the same trick for
 
 ### Stripboard programmer (ATtiny85 and ATtiny84)
 
-A small board that takes the place of breadboard wiring for the Nano. It has
-a socket for each chip, both wired to the same six ISP lines, so it programs
-the ATtiny85 nodes and the ATtiny84 boards of
-[AtTinyWeatherStation](https://github.com/jointine-john/AtTinyWeatherStation).
-Its 6-pin header J1 has the same pin order as the sensor node's J1, so one set
-of jumper wires does both.
+A programmer on one board: an Arduino Nano running ArduinoISP, a socket for an
+ATtiny85 and a socket for an ATtiny84, all wired to the same six ISP lines.
+Plug in USB, put a chip in, upload. It programs the ATtiny85 nodes and the
+ATtiny84 boards of
+[AtTinyWeatherStation](https://github.com/jointine-john/AtTinyWeatherStation),
+and its header J1 reflashes a finished node in place.
 
 ![Programmer stripboard layout](images/programmer-stripboard.svg)
 
-Board size: 15 strips × 24 holes. Columns are numbered 1–24 from the left and
-rows A–O from the top, **viewed from the component side**. The drawing is made
-by `hardware/gen_programmer.py`.
+Board size: 22 strips × 30 holes. Columns are numbered 1–30 from the left and
+rows A–V from the top, **viewed from the component side**. The drawing is made
+by `hardware/gen_programmer.py`, which also checks that every ISP pin lands on
+the right strip.
 
-Rows B–G carry the six ISP lines from J1 to both sockets:
+Rows B–G carry the six ISP lines. They run from column 1 to the ATtiny85, whose
+pins 5–8 land straight on them:
 
-| Row | Strip |
-|---|---|
-| B | RESET |
-| C | VCC |
-| D | SCK |
-| E | MISO |
-| F | MOSI |
-| G | GND |
+| Row | Strip | Nano | ATtiny85 pin | ATtiny84 pin |
+|---|---|---|---|---|
+| B | GND | GND | 4 | 14 |
+| C | MOSI | D11 | 5 (PB0) | 7 (PA6) |
+| D | MISO | D12 | 6 (PB1) | 8 (PA5) |
+| E | SCK | D13 | 7 (PB2) | 9 (PA4) |
+| F | VCC | 5V | 8 | 1 |
+| G | RESET | D10 | 1 | 4 |
 
-The ATtiny85 sits as it does on the [node board](wiring.md#stripboard-layout-sensor-node):
-its pins 8, 7, 6 and 5 land straight on the VCC, SCK, MISO and MOSI strips.
-The ATtiny84 sits below on strips of its own (rows H–N) and is joined to the
-ISP strips by wire links.
+#### The Nano's orientation
 
-| ISP | Nano | ATtiny85 pin | ATtiny84 pin |
-|---|---|---|---|
-| RESET | D10 | 1 | 4 |
-| VCC | 5V | 8 | 1 |
-| SCK | D13 | 7 | 9 (PA4) |
-| MISO | D12 | 6 (PB1) | 8 (PA5) |
-| MOSI | D11 | 5 (PB0) | 7 (PA6) |
-| GND | GND | 4 | 14 |
+The Nano stands across rows H–V with its **USB connector at the bottom**,
+hanging off the edge of the board, and its components facing up. Its left
+header (column 4) then reads TX1 at the top down to D12, and its right header
+(column 10) VIN down to D13. (Held with USB to the left, that's D12 … TX1 along
+the top edge and D13 … VIN along the bottom, as printed on the common clones.)
+
+**Check this against the labels printed on your Nano before soldering
+anything.** D10, D11 and D12 must be in column 4 at rows T, U and V; GND, 5V
+and D13 in column 10 at rows I, K and V. Fit the Nano on two 15-way female
+header strips, so it can come out.
 
 #### Track cuts
 
-- **Column 5, rows C, D, E and F** (4 cuts, under the ATtiny85).
-- **Column 18, rows H to N** (7 cuts, under the ATtiny84).
+| Column | Rows | Cuts | Where |
+|---|---|---|---|
+| 7 | H to V | 15 | Under the Nano, between its two headers |
+| 15 | H to N | 7 | Separates the Nano's strips from the ATtiny84's |
+| 20 | H to N | 7 | Under the ATtiny84 |
+| 27 | C to F | 4 | Under the ATtiny85 |
 
 Do **not** cut rows B or G. From the copper side the board is mirrored, so
-column 5 is 20th from the right and column 18 is 7th from the right.
+column 7 is 24th from the right, 15 is 16th, 20 is 11th and 27 is 4th.
 
 #### Wire links
 
 | Link | From | To | Joins |
 |---|---|---|---|
-| 1 | C2 | B2 | ATtiny85 pin 1 to RESET |
-| 2 | F3 | G3 | ATtiny85 pin 4 to GND |
-| 3 | N14 | F14 | ATtiny84 pin 7 to MOSI |
-| 4 | K15 | B15 | ATtiny84 pin 4 to RESET |
-| 5 | H16 | C16 | ATtiny84 pin 1 to VCC |
-| 6 | H22 | G22 | ATtiny84 pin 14 to GND |
-| 7 | M23 | D23 | ATtiny84 pin 9 to SCK |
-| 8 | N24 | E24 | ATtiny84 pin 8 to MISO |
+| 1 | T1 | G1 | Nano D10 to RESET |
+| 2 | U2 | C2 | Nano D11 to MOSI |
+| 3 | V3 | D3 | Nano D12 to MISO |
+| 4 | I12 | B12 | Nano GND to GND |
+| 5 | K13 | F13 | Nano 5V to VCC |
+| 6 | V14 | E14 | Nano D13 to SCK |
+| 7 | H16 | F16 | ATtiny84 pin 1 to VCC |
+| 8 | K17 | G17 | ATtiny84 pin 4 to RESET |
+| 9 | N18 | C18 | ATtiny84 pin 7 to MOSI |
+| 10 | H23 | B23 | ATtiny84 pin 14 to GND |
+| 11 | M24 | E24 | ATtiny84 pin 9 to SCK |
+| 12 | N25 | D25 | ATtiny84 pin 8 to MISO |
+| 13 | C30 | B30 | ATtiny85 pin 4 to GND |
+| 14 | F30 | G30 | ATtiny85 pin 1 to RESET |
 
-Use insulated wire for links 3, 4, 5, 7 and 8, which pass over other strips.
+Use insulated wire: most links pass over other strips. Links 1–3 run beside the
+Nano's left edge, so fit them before the Nano's header strips.
 
 #### Components
 
 | Ref | Part | Holes | Notes |
 |---|---|---|---|
-| U1 | 8-pin DIP socket | C4–F4, C7–F7 | Notch towards row B, pin 1 at C4 |
-| U2 | 14-pin DIP socket | H17–N17, H20–N20 | Notch towards row G, pin 1 at H17 |
-| C1 | 100 nF | C9, G9 | |
-| C2 | 100 nF | C21, G21 | |
-| J1 | 6-pin straight header | B11–G11 | RST, VCC, SCK, MISO, MOSI, GND (top to bottom) |
+| A1 | Arduino Nano | H4–V4, H10–V10 | On female header strips, USB towards the bottom edge |
+| U1 | 8-pin DIP socket | C26–F26, C29–F29 | **Turned round:** notch towards row G, pin 1 at F29 |
+| U2 | 14-pin DIP socket | H19–N19, H22–N22 | Notch towards row G, pin 1 at H19 |
+| C1 | 100 nF | B22, F22 | |
+| C2 | 100 nF | B19, F19 | |
+| C3 | 10 µF | J11 (+), I11 (−) | Across the Nano's RST and GND, so avrdude doesn't reset it |
+| J1 | 6-pin straight header | B6–G6 | GND, MOSI, MISO, SCK, VCC, RST (top to bottom) |
 
-The 10 µF capacitor stays on the Nano, across its RST and GND pins.
+ATtiny85 pin 1 is at the bottom right of U1, so the chip goes in the other way
+round from the node board. Go by the socket's notch.
+
+C3 stops the Nano taking new sketches, so **upload ArduinoISP to the Nano
+before plugging it into the board** (or fit C3 in a 2-way piece of female
+header so it can be pulled out).
 
 #### Checks before first use
 
-With no chips fitted and the Nano unplugged, check with a meter:
+With no chips fitted and the Nano out, check with a meter:
 
-1. **No shorts between strips.** Each of J1's six pins must not beep to any
-   other.
-2. **Every line reaches both sockets.** Each J1 pin must beep to its pin on U1
-   and on U2 (see the table above).
-3. **The cuts.** ATtiny85 pin 1 must not beep to pin 8, 2 to 7, 3 to 6 or 4 to
-   5. On the ATtiny84, pin 1 must not beep to 14, 2 to 13, and so on down to 7
-   and 8.
-4. **Polarity.** Plug the Nano in and measure from U1 pin 8 to U1 pin 4, and
-   from U2 pin 1 to U2 pin 14. Both must read **+5 V**.
+1. **No shorts between strips.** None of J1's six pins may beep to another.
+2. **Every line reaches everything.** Each J1 pin must beep to its pin on U1,
+   on U2 and on the Nano's header (see the table above).
+3. **The cuts.** On each of rows H–V, the Nano's two header holes (columns 4
+   and 10) must not beep to each other. On U1 and U2, no pin may beep to the
+   one opposite it.
+4. **Polarity.** Plug the Nano in and connect USB. U1 pin 8 to pin 4, and U2
+   pin 1 to pin 14, must both read **+5 V**.
 
 #### Using it
 
-- **Fit only one chip at a time.** With both in, both chips answer on MISO.
-- Upload as described above. For an ATtiny84 project, the board in its
-  `platformio.ini` is `attiny84`, and everything else is the same.
+- **Fit only one ATtiny at a time,** and leave both sockets empty when
+  reflashing a node through J1. Otherwise two chips answer on MISO.
+- Upload as described above, with `--upload-port` set to the Nano's port.
+- For a node in place, wire J1 to the node's J1 by the pin names. The
+  programmer's J1 is in the opposite order to the node's (GND at the top), so
+  turn the jumper set round. Take the node's batteries out first.
+- For an ATtiny84 project, the board in its `platformio.ini` is `attiny84`, and
+  everything else is the same.
 
 ## SparkFun Tiny AVR Programmer
 
