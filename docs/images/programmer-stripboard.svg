@@ -1,0 +1,541 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <title>ATtiny85 / ATtiny84 programmer stripboard layout</title>
+<rect width="960" height="640" rx="8" fill="#ffffff"/>
+<rect x="48" y="68" width="734" height="464" rx="4" fill="#f3e9d2" stroke="#b59b6a"/>
+<rect x="52" y="81" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="94" text-anchor="middle" fill="#57606a">A</text>
+<circle cx="70" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="90" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="111" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="124" text-anchor="middle" fill="#57606a">B</text>
+<circle cx="70" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="120" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="141" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="154" text-anchor="middle" fill="#57606a">C</text>
+<circle cx="70" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="150" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="171" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="184" text-anchor="middle" fill="#57606a">D</text>
+<circle cx="70" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="180" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="201" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="214" text-anchor="middle" fill="#57606a">E</text>
+<circle cx="70" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="210" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="231" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="244" text-anchor="middle" fill="#57606a">F</text>
+<circle cx="70" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="240" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="261" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="274" text-anchor="middle" fill="#57606a">G</text>
+<circle cx="70" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="270" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="291" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="304" text-anchor="middle" fill="#57606a">H</text>
+<circle cx="70" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="300" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="321" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="334" text-anchor="middle" fill="#57606a">I</text>
+<circle cx="70" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="330" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="351" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="364" text-anchor="middle" fill="#57606a">J</text>
+<circle cx="70" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="360" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="381" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="394" text-anchor="middle" fill="#57606a">K</text>
+<circle cx="70" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="390" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="411" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="424" text-anchor="middle" fill="#57606a">L</text>
+<circle cx="70" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="420" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="441" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="454" text-anchor="middle" fill="#57606a">M</text>
+<circle cx="70" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="450" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="471" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="484" text-anchor="middle" fill="#57606a">N</text>
+<circle cx="70" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="480" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<rect x="52" y="501" width="726" height="18" rx="3" fill="#e2a868" opacity="0.55"/>
+<text x="36" y="514" text-anchor="middle" fill="#57606a">O</text>
+<circle cx="70" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="100" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="130" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="160" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="190" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="220" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="250" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="280" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="310" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="340" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="370" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="400" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="430" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="460" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="490" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="520" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="550" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="580" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="610" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="640" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="670" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="700" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="730" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<circle cx="760" cy="510" r="3" fill="#ffffff" stroke="#9a7b4f"/>
+<text x="70" y="550" text-anchor="middle" fill="#57606a" font-size="10">1</text>
+<text x="100" y="550" text-anchor="middle" fill="#57606a" font-size="10">2</text>
+<text x="130" y="550" text-anchor="middle" fill="#57606a" font-size="10">3</text>
+<text x="160" y="550" text-anchor="middle" fill="#57606a" font-size="10">4</text>
+<text x="190" y="550" text-anchor="middle" fill="#57606a" font-size="10">5</text>
+<text x="220" y="550" text-anchor="middle" fill="#57606a" font-size="10">6</text>
+<text x="250" y="550" text-anchor="middle" fill="#57606a" font-size="10">7</text>
+<text x="280" y="550" text-anchor="middle" fill="#57606a" font-size="10">8</text>
+<text x="310" y="550" text-anchor="middle" fill="#57606a" font-size="10">9</text>
+<text x="340" y="550" text-anchor="middle" fill="#57606a" font-size="10">10</text>
+<text x="370" y="550" text-anchor="middle" fill="#57606a" font-size="10">11</text>
+<text x="400" y="550" text-anchor="middle" fill="#57606a" font-size="10">12</text>
+<text x="430" y="550" text-anchor="middle" fill="#57606a" font-size="10">13</text>
+<text x="460" y="550" text-anchor="middle" fill="#57606a" font-size="10">14</text>
+<text x="490" y="550" text-anchor="middle" fill="#57606a" font-size="10">15</text>
+<text x="520" y="550" text-anchor="middle" fill="#57606a" font-size="10">16</text>
+<text x="550" y="550" text-anchor="middle" fill="#57606a" font-size="10">17</text>
+<text x="580" y="550" text-anchor="middle" fill="#57606a" font-size="10">18</text>
+<text x="610" y="550" text-anchor="middle" fill="#57606a" font-size="10">19</text>
+<text x="640" y="550" text-anchor="middle" fill="#57606a" font-size="10">20</text>
+<text x="670" y="550" text-anchor="middle" fill="#57606a" font-size="10">21</text>
+<text x="700" y="550" text-anchor="middle" fill="#57606a" font-size="10">22</text>
+<text x="730" y="550" text-anchor="middle" fill="#57606a" font-size="10">23</text>
+<text x="760" y="550" text-anchor="middle" fill="#57606a" font-size="10">24</text>
+<path d="M183 143l14 14M183 157l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<path d="M183 173l14 14M183 187l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<path d="M183 203l14 14M183 217l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<path d="M183 233l14 14M183 247l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<path d="M573 293l14 14M573 307l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<path d="M573 323l14 14M573 337l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<path d="M573 353l14 14M573 367l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<path d="M573 383l14 14M573 397l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<path d="M573 413l14 14M573 427l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<path d="M573 443l14 14M573 457l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<path d="M573 473l14 14M573 487l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<rect x="147" y="135" width="116" height="120" rx="3" fill="#1f2328" fill-opacity="0.08" stroke="#1f2328" stroke-width="2"/>
+<path d="M197.0 135a8 8 0 0 0 16 0" fill="none" stroke="#1f2328" stroke-width="2"/>
+<rect x="155" y="145" width="10" height="10" fill="#8c959f"/>
+<rect x="245" y="145" width="10" height="10" fill="#8c959f"/>
+<text x="147" y="154" text-anchor="end" font-size="9" fill="#57606a">1</text>
+<text x="263" y="154" font-size="9" fill="#57606a">8</text>
+<rect x="155" y="175" width="10" height="10" fill="#8c959f"/>
+<rect x="245" y="175" width="10" height="10" fill="#8c959f"/>
+<text x="147" y="184" text-anchor="end" font-size="9" fill="#57606a">2</text>
+<text x="263" y="184" font-size="9" fill="#57606a">7</text>
+<rect x="155" y="205" width="10" height="10" fill="#8c959f"/>
+<rect x="245" y="205" width="10" height="10" fill="#8c959f"/>
+<text x="147" y="214" text-anchor="end" font-size="9" fill="#57606a">3</text>
+<text x="263" y="214" font-size="9" fill="#57606a">6</text>
+<rect x="155" y="235" width="10" height="10" fill="#8c959f"/>
+<rect x="245" y="235" width="10" height="10" fill="#8c959f"/>
+<text x="147" y="244" text-anchor="end" font-size="9" fill="#57606a">4</text>
+<text x="263" y="244" font-size="9" fill="#57606a">5</text>
+<text x="205.0" y="60" text-anchor="middle" font-weight="bold">U1</text>
+<text x="205.0" y="74" text-anchor="middle" fill="#57606a" font-size="11">ATtiny85</text>
+<rect x="537" y="285" width="116" height="210" rx="3" fill="#1f2328" fill-opacity="0.08" stroke="#1f2328" stroke-width="2"/>
+<path d="M587.0 285a8 8 0 0 0 16 0" fill="none" stroke="#1f2328" stroke-width="2"/>
+<rect x="545" y="295" width="10" height="10" fill="#8c959f"/>
+<rect x="635" y="295" width="10" height="10" fill="#8c959f"/>
+<text x="537" y="304" text-anchor="end" font-size="9" fill="#57606a">1</text>
+<text x="653" y="304" font-size="9" fill="#57606a">14</text>
+<rect x="545" y="325" width="10" height="10" fill="#8c959f"/>
+<rect x="635" y="325" width="10" height="10" fill="#8c959f"/>
+<text x="537" y="334" text-anchor="end" font-size="9" fill="#57606a">2</text>
+<text x="653" y="334" font-size="9" fill="#57606a">13</text>
+<rect x="545" y="355" width="10" height="10" fill="#8c959f"/>
+<rect x="635" y="355" width="10" height="10" fill="#8c959f"/>
+<text x="537" y="364" text-anchor="end" font-size="9" fill="#57606a">3</text>
+<text x="653" y="364" font-size="9" fill="#57606a">12</text>
+<rect x="545" y="385" width="10" height="10" fill="#8c959f"/>
+<rect x="635" y="385" width="10" height="10" fill="#8c959f"/>
+<text x="537" y="394" text-anchor="end" font-size="9" fill="#57606a">4</text>
+<text x="653" y="394" font-size="9" fill="#57606a">11</text>
+<rect x="545" y="415" width="10" height="10" fill="#8c959f"/>
+<rect x="635" y="415" width="10" height="10" fill="#8c959f"/>
+<text x="537" y="424" text-anchor="end" font-size="9" fill="#57606a">5</text>
+<text x="653" y="424" font-size="9" fill="#57606a">10</text>
+<rect x="545" y="445" width="10" height="10" fill="#8c959f"/>
+<rect x="635" y="445" width="10" height="10" fill="#8c959f"/>
+<text x="537" y="454" text-anchor="end" font-size="9" fill="#57606a">6</text>
+<text x="653" y="454" font-size="9" fill="#57606a">9</text>
+<rect x="545" y="475" width="10" height="10" fill="#8c959f"/>
+<rect x="635" y="475" width="10" height="10" fill="#8c959f"/>
+<text x="537" y="484" text-anchor="end" font-size="9" fill="#57606a">7</text>
+<text x="653" y="484" font-size="9" fill="#57606a">8</text>
+<text x="595.0" y="60" text-anchor="middle" font-weight="bold">U2</text>
+<text x="595.0" y="74" text-anchor="middle" fill="#57606a" font-size="11">ATtiny84</text>
+<path d="M100 150V120" stroke="#0969da" stroke-width="4" stroke-linecap="round"/>
+<circle cx="100" cy="150" r="4" fill="#0969da"/>
+<circle cx="100" cy="120" r="4" fill="#0969da"/>
+<path d="M130 240V270" stroke="#0969da" stroke-width="4" stroke-linecap="round"/>
+<circle cx="130" cy="240" r="4" fill="#0969da"/>
+<circle cx="130" cy="270" r="4" fill="#0969da"/>
+<path d="M460 480V240" stroke="#0969da" stroke-width="4" stroke-linecap="round"/>
+<circle cx="460" cy="480" r="4" fill="#0969da"/>
+<circle cx="460" cy="240" r="4" fill="#0969da"/>
+<path d="M490 390V120" stroke="#0969da" stroke-width="4" stroke-linecap="round"/>
+<circle cx="490" cy="390" r="4" fill="#0969da"/>
+<circle cx="490" cy="120" r="4" fill="#0969da"/>
+<path d="M520 300V150" stroke="#0969da" stroke-width="4" stroke-linecap="round"/>
+<circle cx="520" cy="300" r="4" fill="#0969da"/>
+<circle cx="520" cy="150" r="4" fill="#0969da"/>
+<path d="M700 300V270" stroke="#0969da" stroke-width="4" stroke-linecap="round"/>
+<circle cx="700" cy="300" r="4" fill="#0969da"/>
+<circle cx="700" cy="270" r="4" fill="#0969da"/>
+<path d="M730 450V180" stroke="#0969da" stroke-width="4" stroke-linecap="round"/>
+<circle cx="730" cy="450" r="4" fill="#0969da"/>
+<circle cx="730" cy="180" r="4" fill="#0969da"/>
+<path d="M760 480V210" stroke="#0969da" stroke-width="4" stroke-linecap="round"/>
+<circle cx="760" cy="480" r="4" fill="#0969da"/>
+<circle cx="760" cy="210" r="4" fill="#0969da"/>
+<path d="M310 150V270" stroke="#57606a" stroke-width="2"/>
+<rect x="299" y="188.0" width="22" height="44" rx="6" fill="#ddb34a" stroke="#8a6d1d"/>
+<text x="310" y="60" text-anchor="middle" font-weight="bold">C1</text>
+<text x="310" y="74" text-anchor="middle" fill="#57606a" font-size="11">100 nF</text>
+<path d="M670 150V270" stroke="#57606a" stroke-width="2"/>
+<rect x="659" y="188.0" width="22" height="44" rx="6" fill="#ddb34a" stroke="#8a6d1d"/>
+<text x="670" y="60" text-anchor="middle" font-weight="bold">C2</text>
+<text x="670" y="74" text-anchor="middle" fill="#57606a" font-size="11">100 nF</text>
+<rect x="359" y="107" width="22" height="176" rx="2" fill="#1f2328"/>
+<rect x="366" y="116" width="8" height="8" fill="#d4a72c"/>
+<text x="386" y="124" font-size="11">RST</text>
+<rect x="366" y="146" width="8" height="8" fill="#d4a72c"/>
+<text x="386" y="154" font-size="11">VCC</text>
+<rect x="366" y="176" width="8" height="8" fill="#d4a72c"/>
+<text x="386" y="184" font-size="11">SCK</text>
+<rect x="366" y="206" width="8" height="8" fill="#d4a72c"/>
+<text x="386" y="214" font-size="11">MISO</text>
+<rect x="366" y="236" width="8" height="8" fill="#d4a72c"/>
+<text x="386" y="244" font-size="11">MOSI</text>
+<rect x="366" y="266" width="8" height="8" fill="#d4a72c"/>
+<text x="386" y="274" font-size="11">GND</text>
+<text x="370" y="60" text-anchor="middle" font-weight="bold">J1</text>
+<text x="370" y="74" text-anchor="middle" fill="#57606a" font-size="11">to Nano</text>
+<text x="794" y="124" fill="#0969da" font-size="11">RESET strip</text>
+<text x="794" y="154" fill="#0969da" font-size="11">VCC strip</text>
+<text x="794" y="184" fill="#0969da" font-size="11">SCK strip</text>
+<text x="794" y="214" fill="#0969da" font-size="11">MISO strip</text>
+<text x="794" y="244" fill="#0969da" font-size="11">MOSI strip</text>
+<text x="794" y="274" fill="#0969da" font-size="11">GND strip</text>
+<text x="794" y="394" fill="#57606a" font-size="11">ATtiny84 strips</text>
+<path d="M63 573l14 14M63 587l14-14" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+<text x="84" y="584">track cut</text>
+<path d="M190 580h30" stroke="#0969da" stroke-width="4" stroke-linecap="round"/>
+<text x="230" y="584">wire link</text>
+<text x="320" y="584" fill="#57606a">Viewed from the component side. Strips run left–right. Fit only one chip at a time.</text>
+</svg>

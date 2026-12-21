@@ -39,7 +39,7 @@ schematic files and footprints.
 ## Quick start
 
 ```sh
-# Sensor node (ATtiny85 on a USBasp; add "-e sht40" for an SHT40 board)
+# Sensor node (ATtiny85 on an Arduino Nano as ISP; add "-e sht40" for an SHT40 board)
 cd sensor-node
 pio run -t fuses
 PLATFORMIO_BUILD_FLAGS="-DNODE_ID=1" pio run -t upload
