@@ -243,6 +243,91 @@ its WiFi can drown out weak signals.
 For the loopback test (`pio run -e loopback`), pull the RXB6's DATA wire off
 GPIO4 before fitting the GPIO5 → GPIO4 jumper, so the two outputs don't fight.
 
+### Two-breadboard link test
+
+To find out whether a fault is in the firmware or in the radios, split the rig
+over two breadboards about a metre apart: the node (columns 1–30) on one, the
+RXB6 and ESP32 (columns 35–63) on the other. Each board keeps its own supply,
+batteries for the node and the ESP32's 3V3 for the receiver. Leave the
+optional power links out.
+
+For quicker results, build the node with a short interval so you don't wait
+5 minutes between packets:
+
+```sh
+cd sensor-node
+PLATFORMIO_BUILD_FLAGS="-DNODE_ID=1 -DINTERVAL_S=16" pio run -t upload
+```
+
+Flash the normal interval again when you're done.
+
+#### Step 1: receiver alone
+
+Run the [loopback test](building.md#loopback-test-no-sensor-needed) first, to
+check the ESP32 and its firmware decode correctly.
+
+#### Step 2: wired link (radios bypassed)
+
+Run a pair of wires, about a metre long, between the boards:
+
+| Node board | Receiver |
+|---|---|
+| ATtiny85 PB1 (pin 6): hole b9, or the STX882 DATA column 22 | ESP32 GPIO4 |
+| Top − rail (node GND) | ESP32 GND |
+
+- **The ground wire is essential.** With separate supplies the data signal has
+  nothing to be measured against without it. Twisting the pair together helps,
+  but at 1000 bit/s a metre of plain wire is fine.
+- **Never join the two VCCs.** Each board keeps its own supply.
+- **Pull the RXB6's DATA wire off GPIO4** first, or it will fight the ATtiny's
+  output. The STX882 can stay fitted.
+- **Disconnect the programmer before fitting the link.** An Arduino Nano or a
+  USBasp set to 5 V puts 5 V on the node's rail, and 5 V on GPIO4 is beyond
+  the ESP32's rating. Run the node from its batteries only.
+
+The ATtiny's high level on 3 V batteries is well above the ESP32's input
+threshold, so no level shifting is needed. A `node N:` line on the serial
+monitor shows the node firmware and the receiver's decoder work together.
+
+#### Step 3: over the air
+
+Take both wires out, put the RXB6's DATA back on GPIO4, and fit both antennas.
+With the boards a metre apart, the receiver is no longer overloaded the way it
+can be on a single board. Once packets arrive at a metre, move the boards
+further apart to get a feel for the range.
+
+#### Reading the results
+
+| Loopback | Wired | Radio | Fault is in |
+|---|---|---|---|
+| ✗ | – | – | Receiver firmware or ESP32 |
+| ✓ | ✗ | – | Node: power, firmware, fuses or clock, PB1 wiring |
+| ✓ | ✓ | ✗ | Radio modules, their wiring or antennas |
+| ✓ | ✓ | ✓ | Everything works |
+
+#### If the node sends but nothing decodes: check its supply
+
+Measure the supply **at the chip's legs, pin 8 to pin 4, with the node
+running**, not across the battery on its own. A meter draws almost nothing,
+so a flat coin cell can read a healthy 3.2 V on its own and collapse to about
+1 V once it's powering the node. A bad breadboard contact between the rails and
+the chip's columns does the same.
+
+An ATtiny85 needs at least 1.8 V. Below that it limps along. Symptoms seen on
+a node running at about 1 V:
+
+- A bright LED flash on PB1 at power-up, then dim, flickery flashes at the
+  5-minute sends.
+- About 1 V on PB1 between packets, where it should be 0 V.
+- Only 2–50 µs spikes in the receiver's [pulse log](building.md#pulse-log-signal-diagnostics),
+  and no decodes.
+- Programming through an Arduino Nano still works, because its USB supply holds
+  the voltage up.
+
+If pin 8 to pin 4 reads well under 3 V, follow the voltage back towards the
+battery (rails, then the holes beside the chip, then the legs) to find where it
+drops.
+
 ## Antennas
 
 A straight 17.3 cm piece of solid-core wire (a quarter wavelength at 433.92 MHz)
