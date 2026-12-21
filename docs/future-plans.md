@@ -6,7 +6,7 @@ power. It also covers a sensor on the ESP32 receiver itself, and a possible
 move to NRF24L01 radios.
 
 Wind and rain recording (on the ATtiny84) moved to the separate
-[AtTinyWeatherStation](https://github.com/jointine-john/AtTinyWeatherStation) project.
+[AtTinyWeatherStation](https://github.com/JonnyHonda/AtTinyWeatherStation) project.
 
 ## Goals
 

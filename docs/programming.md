@@ -166,7 +166,7 @@ A programmer on one board: an Arduino Nano running ArduinoISP, a socket for an
 ATtiny85 and a socket for an ATtiny84, all wired to the same six ISP lines.
 Plug in USB, put a chip in, upload. It programs the ATtiny85 nodes and the
 ATtiny84 boards of
-[AtTinyWeatherStation](https://github.com/jointine-john/AtTinyWeatherStation),
+[AtTinyWeatherStation](https://github.com/JonnyHonda/AtTinyWeatherStation),
 and its header J1 reflashes a finished node in place.
 
 ![Programmer stripboard layout](images/programmer-stripboard.svg)
