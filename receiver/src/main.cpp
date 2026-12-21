@@ -17,6 +17,9 @@
 #ifdef LOOPBACK_TEST
 #include "loopback.h"
 #endif
+#ifdef PULSE_LOG
+#include "pulselog.h"
+#endif
 
 constexpr uint8_t RX_PIN = 4;
 constexpr uint32_t DEDUP_WINDOW_MS = 5000;
@@ -35,6 +38,9 @@ static Pulse ring[RING_SIZE];
 static volatile uint16_t ringHead = 0;
 static volatile uint16_t ringTail = 0;
 static volatile uint32_t lastEdgeUs = 0;
+#ifdef PULSE_LOG
+static volatile uint32_t ringDropped = 0;
+#endif
 
 static void IRAM_ATTR onEdge()
 {
@@ -46,6 +52,11 @@ static void IRAM_ATTR onEdge()
         ring[ringHead].level = !levelNow;   // level of the pulse that just ended
         ringHead = next;
     }
+#ifdef PULSE_LOG
+    else {
+        ringDropped++;
+    }
+#endif
     lastEdgeUs = now;
 }
 
@@ -232,6 +243,9 @@ void setup()
 #ifdef LOOPBACK_TEST
     loopbackBegin();
 #endif
+#ifdef PULSE_LOG
+    Serial.println("PULSE LOG MODE: summarising every burst on GPIO4");
+#endif
 }
 
 void loop()
@@ -239,9 +253,22 @@ void loop()
     while (ringTail != ringHead) {
         Pulse pulse = ring[ringTail];
         ringTail = (ringTail + 1) % RING_SIZE;
-        if (decoder.feedPulse(pulse.level, pulse.durationUs))
+#ifdef PULSE_LOG
+        pulseLogPulse(pulse.level, pulse.durationUs);
+#endif
+        if (decoder.feedPulse(pulse.level, pulse.durationUs)) {
+#ifdef PULSE_LOG
+            pulseLogDecoded();
+#endif
             handlePacket(decoder.packet(), decoder.packetLen());
+        }
     }
+#ifdef PULSE_LOG
+    {
+        uint32_t last = lastEdgeUs;     // read before micros() so idle can't wrap
+        pulseLogPoll(micros() - last, ringDropped);
+    }
+#endif
 
     ensureConnected();
     mqtt.loop();

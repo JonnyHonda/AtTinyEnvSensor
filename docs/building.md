@@ -96,6 +96,34 @@ GND) and connect the receiver module to GPIO4 as normal.
 Flash the normal build (`pio run -t upload`) when you're done. Delete the
 node 250 device in Home Assistant if you don't want to keep it.
 
+### Pulse log (signal diagnostics)
+
+When packets arrive but don't decode, the `pulselog` environment shows what
+the receiver actually sees on GPIO4. After each burst it prints one summary:
+
+```sh
+cd receiver
+pio run -e pulselog -t upload && pio device monitor
+```
+
+```
+burst: 452 pulses after 31207 ms idle low, high 478-1012 us, low 486-1020 us
+  1T 301, 2T 149, too short 0, too long 0, repeat gaps 2, decoded 1, dropped 0
+  first: H508 L497 H503 L499 …
+```
+
+- **Healthy:** idle low, highs and lows between about 450 and 1050 µs, nothing
+  too short or too long, 2 repeat gaps per node burst, and `decoded` 1 or more.
+- **Mostly "too short" (2–50 µs spikes), or idle HIGH:** the signal isn't a
+  clean logic level. Check the ground link, and the node's supply at its chip
+  (see [Wiring](wiring.md#if-the-node-sends-but-nothing-decodes-check-its-supply)).
+- **Pulses in range but no decode:** a timing or framing problem; compare the
+  pulse widths with the 500 µs half-bit.
+- **`dropped` above 0:** the receiver's edge buffer overflowed.
+
+`pulselog-loopback` adds the loopback transmitter on GPIO5, for checking the
+receiver with a jumper from GPIO5 to GPIO4.
+
 ## Decoder test (PC)
 
 Needs `g++` and `make`.
