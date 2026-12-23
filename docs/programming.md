@@ -104,8 +104,12 @@ wire the Nano to these holes:
 
 Nano-specific notes:
 
-- Most clone Nanos need **Processor → "ATmega328P (Old Bootloader)"** in the
-  Arduino IDE to upload ArduinoISP.
+- Clone Nanos come with one of two bootloaders. In the Arduino IDE, try
+  **Processor → "ATmega328P"** (115200 baud, on newer boards) first, and
+  **"ATmega328P (Old Bootloader)"** (57600 baud) if that doesn't sync. In
+  PlatformIO the boards are `nanoatmega328new` and `nanoatmega328`.
+- A new Nano has no ArduinoISP on it. Until you upload it, avrdude reports
+  `programmer is not responding`.
 - Clones with a CH340 USB chip appear as `/dev/ttyUSB0`. Check with
   `ls /dev/ttyUSB*` and set `upload_port` to match.
 - The 10 µF capacitor goes between the Nano's **RST** and **GND** pins. Remove
@@ -277,6 +281,24 @@ With no chips fitted and the Nano out, check with a meter:
   turn the jumper set round. Take the node's batteries out first.
 - For an ATtiny84 project, the board in its `platformio.ini` is `attiny84`, and
   everything else is the same.
+
+#### If the signature reads 0x000000
+
+The Nano is answering but the ATtiny isn't. Unplug USB, then check:
+
+1. **The chip is the right way round.** Turned round, its supply is reversed,
+   which can ruin it within seconds.
+2. **MOSI and MISO aren't shorted.** With the Nano and both chips out, U1 pins
+   5 and 6 (C26 and D26) must not beep to each other. If they do, the Nano
+   reads back its own data. Look at:
+   - the cut at **N20**, under the ATtiny84 socket: it alone separates MOSI
+     (link 9) from MISO (link 12) on row N
+   - solder bridges between rows C and D, and between rows U and V in
+     columns 1–6
+   - links 2, 3, 9 and 12 being in the right holes
+3. **The other lines**, with the checks before first use above.
+
+A working ATtiny85 reads `0x1e930b`.
 
 ## SparkFun Tiny AVR Programmer
 
