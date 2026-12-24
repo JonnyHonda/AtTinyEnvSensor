@@ -1,13 +1,11 @@
 #ifdef LOOPBACK_TEST
 
 #include <Arduino.h>
-#include "esp_timer.h"
-#include "driver/gpio.h"
 
 #include "loopback.h"
 #include "protocol.h"
 
-constexpr gpio_num_t TX_PIN = GPIO_NUM_5;
+constexpr uint8_t TX_PIN = 5;
 constexpr uint8_t NODE_ID = 250;
 constexpr uint32_t INTERVAL_MS = 30000;
 
@@ -15,27 +13,13 @@ constexpr uint16_t FRAME_HALVES = ((PROTO_PREAMBLE_LEN + 1 + PROTO_MAX_PACKET_LE
 constexpr uint16_t GAP_HALVES = PROTO_REPEAT_GAP_MS * 1000 / PROTO_HALF_BIT_US;
 constexpr uint16_t MAX_HALVES = PROTO_REPEATS * (FRAME_HALVES + GAP_HALVES);
 
-// The whole burst is pre-encoded as half-bit levels and clocked out by a
-// periodic esp_timer, which runs on the other core from loop() and the
-// receive interrupt.
+// The whole burst is pre-encoded as half-bit levels and clocked out by the RMT
+// peripheral. A software timer isn't steady enough: with WiFi on it stalls for
+// milliseconds at a time, which corrupts every repeat.
 static uint8_t halves[MAX_HALVES];
-static uint16_t halfCount = 0;
-static volatile uint16_t halfIdx = 0;
-static esp_timer_handle_t timer;
+static rmt_data_t symbols[MAX_HALVES / 2];    // two half-bits each
 static uint8_t seq = 0;
 static uint32_t lastSendMs;
-
-static void onTick(void *)
-{
-    uint16_t i = halfIdx;
-    if (i < halfCount) {
-        gpio_set_level(TX_PIN, halves[i]);
-        halfIdx = i + 1;
-        return;
-    }
-    gpio_set_level(TX_PIN, 0);
-    esp_timer_stop(timer);
-}
 
 static void pushBit(uint16_t &n, uint8_t bit)
 {
@@ -81,9 +65,17 @@ static void sendPacket()
             halves[n++] = 0;
     }
 
-    halfIdx = 0;
-    halfCount = n;
-    esp_timer_start_periodic(timer, PROTO_HALF_BIT_US);
+    for (uint16_t i = 0; i < n; i += 2) {
+        rmt_data_t &s = symbols[i / 2];
+        s.duration0 = PROTO_HALF_BIT_US;
+        s.level0 = halves[i];
+        s.duration1 = PROTO_HALF_BIT_US;
+        s.level1 = halves[i + 1];
+    }
+    if (!rmtWriteAsync(TX_PIN, symbols, n / 2)) {
+        Serial.println("loopback: send failed");
+        return;
+    }
     Serial.printf("loopback: sent node %u seq %u (%u bytes): %.2f C, rain tips %u\n",
                   NODE_ID, seq, len, temp / 100.0, rainTips);
     seq++;
@@ -91,14 +83,9 @@ static void sendPacket()
 
 void loopbackBegin()
 {
-    gpio_reset_pin(TX_PIN);
-    gpio_set_direction(TX_PIN, GPIO_MODE_OUTPUT);
-    gpio_set_level(TX_PIN, 0);
-
-    esp_timer_create_args_t args = {};
-    args.callback = onTick;
-    args.name = "loopback";
-    esp_timer_create(&args, &timer);
+    // 1 MHz: durations are in microseconds.
+    if (!rmtInit(TX_PIN, RMT_TX_MODE, RMT_MEM_NUM_BLOCKS_1, 1000000))
+        Serial.println("loopback: RMT init failed");
 
     lastSendMs = millis() - INTERVAL_MS + 5000;     // first packet after ~5 s
     Serial.println("LOOPBACK TEST MODE: jumper GPIO5 -> GPIO4");
@@ -106,8 +93,6 @@ void loopbackBegin()
 
 void loopbackLoop()
 {
-    if (halfIdx < halfCount)
-        return;     // still transmitting
     if (millis() - lastSendMs < INTERVAL_MS)
         return;
     lastSendMs = millis();

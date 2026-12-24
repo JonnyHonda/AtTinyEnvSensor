@@ -132,6 +132,114 @@ RXB6, plus the **CS** (enable) pin:
 - The coil antenna is compact and fine indoors. A straight 17.3 cm wire usually
   gives more range.
 
+### Stripboard receiver test board
+
+An ESP32 and an RXB6 in sockets on one board, for testing nodes. A jumper
+switches GPIO4 between the RXB6 and the loopback transmitter on GPIO5, so you
+can test the receiver with or without the radio.
+
+![Receiver stripboard layout](images/receiver-stripboard.svg)
+
+Board size: 20 strips × 30 holes (about 51 × 76 mm). Columns are numbered 1–30
+from the left and rows A–T from the top, **viewed from the component side**.
+The drawing is made by `hardware/gen_receiver.py`, which also checks every
+connection.
+
+It is drawn for the 38-pin AZ-Delivery ESP32 DevKit. **Check two things on your
+own parts before soldering:**
+
+- **ESP32:** with the USB at the bottom, the left header must read 3V3 at the
+  top down to V5, and the right one GND down to CLK. The two rows of pins are
+  1.0" apart on some boards and 0.9" on others. Rest it in the holes: with its
+  right header in column 14, the left one lands in column 4 or column 5. Both
+  work.
+- **RXB6:** the labels must read ANT, GND, GND, VCC, VCC, (pin 6), DATA, GND
+  from pin 1 to pin 8, with all eight pins 0.1" apart. Batches differ. Pin 6 can
+  be DATA, RSSI or an enable pin, so it isn't connected.
+
+#### Track cuts
+
+| Column | Rows | Cuts | Where |
+|---|---|---|---|
+| 9 | B to T | 19 | Under the ESP32, between its headers |
+| 16 | C, D, E, F, G, M, O | 7 | Frees those strips for the RXB6 and JP1 |
+| 16 | R, S, T | 3 | Keeps the ESP32's flash pins off long strips |
+| 25 | I | 1 | Keeps the antenna strip short |
+
+Do **not** cut row A, or rows B, H, K or N at column 16. From the copper side
+the board is mirrored, so columns 9, 16 and 25 are the 9th, 16th and 25th from
+the **right**.
+
+#### Wire links
+
+| Link | From | To | Joins |
+|---|---|---|---|
+| 1 | A2 | B2 | ESP32 3V3 to row A |
+| 2 | A23 | E23 | 3V3 to RXB6 pin 5 (VCC) |
+| 3 | E24 | F24 | RXB6 pins 4 and 5 (VCC) |
+| 4 | G24 | H24 | RXB6 pin 3 to GND |
+| 5 | C19 | M19 | RXB6 DATA to JP1 |
+| 6 | K18 | O18 | GPIO5 to JP1 |
+| 7 | B22 | H22 | The two GND strips |
+
+Use insulated wire for links 2, 5, 6 and 7, which cross other strips.
+
+#### Components
+
+| Ref | Part | Holes | Notes |
+|---|---|---|---|
+| A1 | ESP32 DevKit on two 19-way female headers | B4–T4 (or B5–T5), B14–T14 | USB towards row T |
+| U1 | RXB6 in an 8-way female header | B27–I27 | Upright, **ANT (pin 1) at I27**, GND (pin 8) at B27 |
+| JP1 | 3-pin header and jumper | M21–O21 | DATA, GPIO4, GPIO5 |
+| C1 | 10 µF | A20 (+), B20 (−) | |
+| C2 | 100 nF | F25, H25 | |
+| Antenna | 17.3 cm wire | I29 | Keep it straight and away from the ESP32 |
+
+#### Using an SRX882 instead
+
+The board also works with an [SRX882](#srx882). Don't plug it into the RXB6
+socket: its pins are laid out differently. Fit a plain 8-way pin header at
+B27–I27 and use jumper wires, going by the labels printed on the module:
+
+| SRX882 | Header hole | Net |
+|---|---|---|
+| DATA | C27 | GPIO4, through JP1 |
+| VCC | E27 | 3V3 |
+| **CS** | **F27** | 3V3. Without it the receiver may stay asleep |
+| GND | H27 | GND |
+| ANT (one pad only) | – | Solder the antenna to the module, and leave I29 empty |
+
+Never connect anything to the ESP32's SD0–SD3, CMD or CLK pins (rows Q to T):
+its flash chip uses them.
+
+#### Checks before first use
+
+With the ESP32 and RXB6 out, check with a meter:
+
+1. **No shorts.** These must not beep to each other: 3V3 (A1), GND (B17), DATA
+   (M21), GPIO4 (N21), GPIO5 (O21) and ANT (I29).
+2. **No bridges.** No strip may beep to the one beside it, apart from A–B on the
+   left of column 9 (3V3), and E–F (VCC) and G–H (GND) on the right of
+   column 16.
+3. **The cuts.** On rows B–T, the ESP32's two header holes must not beep to each
+   other.
+4. **Supply.** Fit the ESP32 alone and plug in USB. RXB6 socket E27 to H27 must
+   read **+3.3 V**. Unplug USB, then fit the RXB6.
+
+#### Using JP1
+
+| Jumper | GPIO4 listens to | Firmware |
+|---|---|---|
+| M–N | RXB6 | `pio run -t upload` (normal) or `pio run -e pulselog -t upload` |
+| N–O | GPIO5 | `pio run -e loopback -t upload` or `-e pulselog-loopback` |
+
+Start with the loopback test. If it decodes, the ESP32 and firmware are good,
+and anything that fails with the jumper on M–N is in the radio link.
+
+To test a node without the radio, take both radio modules off, keep the jumper
+on M–N, and join the node's DATA wire to C27 and its GND to H27. Leave the
+node's VCC unconnected, because it has its own battery.
+
 ### Pin choice
 
 To use a different GPIO, change `RX_PIN` in `receiver/src/main.cpp`. Avoid the

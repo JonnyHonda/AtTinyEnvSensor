@@ -215,7 +215,7 @@ header strips, so it can come out.
 | 27 | C to F | 4 | Under the ATtiny85 |
 
 Do **not** cut rows B or G. From the copper side the board is mirrored, so
-column 7 is 24th from the right, 15 is 16th, 20 is 11th and 27 is 4th.
+column 7 is 24th from the **left**, 15 is 16th, 20 is 11th and 27 is 4th.
 
 #### Wire links
 
