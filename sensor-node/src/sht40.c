@@ -27,7 +27,7 @@ uint8_t sensor_read(int16_t *temp_c100, uint16_t *rh_c100)
 {
     uint8_t buf[6];
 
-    if (!send_command(CMD_MEASURE_HIGH))
+    if (!i2c_ready() || !send_command(CMD_MEASURE_HIGH))
         return 0;
     sleep_16ms();    /* conversion takes up to 8.3 ms */
 

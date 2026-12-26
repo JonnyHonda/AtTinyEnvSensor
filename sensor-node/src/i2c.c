@@ -18,6 +18,16 @@ void i2c_init(void)
     SCL_RELEASE();
 }
 
+uint8_t i2c_ready(void)
+{
+    const uint8_t lines = _BV(I2C_SDA) | _BV(I2C_SCL);
+    SDA_RELEASE();
+    SCL_RELEASE();
+    HALF();
+    HALF();
+    return (PINB & lines) == lines;
+}
+
 void i2c_start(void)
 {
     SDA_RELEASE();

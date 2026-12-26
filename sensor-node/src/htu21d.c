@@ -44,7 +44,8 @@ static uint8_t measure(uint8_t cmd, uint16_t *raw)
             return 0;
         /* The bottom two bits are status, not data. */
         *raw = (((uint16_t)buf[0] << 8) | buf[1]) & 0xFFFC;
-        return 1;
+        /* All zeros has a valid CRC but only comes from SDA stuck low. */
+        return *raw != 0;
     }
     return 0;
 }
@@ -59,7 +60,7 @@ uint8_t sensor_read(int16_t *temp_c100, uint16_t *rh_c100)
 {
     uint16_t raw_t, raw_rh;
 
-    if (!measure(CMD_TRIGGER_T, &raw_t) || !measure(CMD_TRIGGER_RH, &raw_rh))
+    if (!i2c_ready() || !measure(CMD_TRIGGER_T, &raw_t) || !measure(CMD_TRIGGER_RH, &raw_rh))
         return 0;
 
     /* Datasheet: T = -46.85 + 175.72 * raw / 65536, RH = -6 + 125 * raw / 65536 */
