@@ -1,43 +1,53 @@
 // Proof-of-concept case for the stripboard sensor node
-// (veroboard + CR2032 holder + STX882 + GY-21/SHT40 breakout).
+// (veroboard + 2xAA battery box + STX882 + GY-21/SHT40 breakout).
 //
-// Two parts: a base tray and a push-fit lid. The sensor sits in its own
+// Two parts: a base tray and a snap-on lid. To open it, twist a flat
+// screwdriver in the slot under the lid at the antenna end. The sensor sits in its own
 // vented chamber, separated from the electronics by a wall, so heat from the
 // board and the transmitter doesn't skew the readings.
 //
-// Every size below is a GUESS for typical parts. Measure yours and edit the
-// numbers before printing (see poc/README.md for what to measure).
+// The battery box size is the user's. The stripboard and transmitter sizes were
+// scaled from photos of the built node, using its 2.54 mm holes. The sensor and
+// height sizes are GUESSES for typical parts: measure yours and edit the
+// numbers before printing (see ../README.md).
 //
 // Render a single part for export by setting `part`:
 //   "base", "lid", "both" (side by side for printing) or "assembly" (preview
 //   with ghosted parts, lid lifted).
 
-part = "assembly";
+FIT_SQUARE_TIGHT = 0.30;  // total gap for a tight square fit, measured in PLA
+EPS = 0.01;               // small overlap between joined shapes
+
+part = "both";     // [both, base, lid, assembly]
 
 /* [Print] */
 wall      = 2.0;   // side wall thickness
 floor_t   = 1.6;   // base floor thickness
 lid_t     = 1.6;   // lid plate thickness
 r_out     = 3.0;   // outer corner radius (inner = r_out - wall)
-fit       = 0.25;  // gap per side between lid lip and base wall (push fit)
+fit       = FIT_SQUARE_TIGHT / 2;  // gap per side between lid lip and base wall
+                   // (0.25 per side printed too loose)
 clr       = 0.5;   // clearance around parts in their pockets
 
 /* [Stripboard: 8 strips x 24 holes] */
-vero_l     = 62;   // length along the strips (24 x 2.54 = 61, plus edge)
-vero_w     = 21;   // width across the strips (8 x 2.54 = 20.3, plus edge)
+vero_l     = 64;   // along the strips: 25 x 2.54 = 63.5, snapped through the holes
+vero_w     = 23;   // across the strips: 9 x 2.54 = 22.9
 vero_t     = 1.6;  // board thickness
 vero_under = 2.5;  // standoff height, clears solder joints and cut tracks
 vero_top   = 12;   // tallest part above the board (socketed ATtiny85 ~9 mm)
 
-/* [CR2032 holder, loose in a side bay] */
-cell_l = 35;       // generic wired CR2032 box with switch
-cell_w = 27;
-cell_h = 8;
+/* [2xAA battery box, lying flat beside the stripboard] */
+batt_l = 60;
+batt_w = 33;
+batt_h = 15;
 
-/* [STX882 transmitter, loose in the side bay] */
-tx_l = 22;
-tx_w = 10;
+/* [STX882 transmitter, standing on its long edge in the end bay] */
+tx_l = 22;         // length of the end stop that keeps it upright
+tx_w = 11;         // height when standing
 tx_h = 5;
+coil = true;       // coil antenna, kept inside. false: slot for a 17.3 cm wire
+tx_coil_l = 50;    // transmitter plus coil, end to end, lying across the case
+lead_room = 2;     // extra end bay width for the battery and antenna wires
 
 /* [Sensor breakout in the vented chamber] */
 sens_l   = 15;     // GY-21 ~ 15 x 12 (Adafruit SHT40 is 25.4 x 17.8)
@@ -47,6 +57,15 @@ sens_air = 6;      // extra free air around the sensor along the case length
 /* [Lid] */
 lip_h = 3.0;       // depth of the lid lip that pushes into the base
 lip_t = 1.2;       // lip wall thickness
+
+/* [Lid snaps: bumps on the lip, grooves in the base walls] */
+snap_l     = 10;   // length along the wall
+snap_catch = 0.35; // how far a bump reaches into the wall. Less = easier to open
+snap_clr   = 0.1;  // extra groove depth and height
+snap_z     = 1.6;  // centre of the bump below the rim
+pry_w      = 10;   // screwdriver slot in the rim at the antenna end
+pry_h      = 1.2;
+pry_d      = 1.0;
 
 /* [Vents] */
 vent_w   = 1.6;    // slot width (keep >= 2 nozzle widths)
@@ -61,19 +80,23 @@ $fn = 48;
 
 // ---------------------------------------------------------------- layout --
 // X runs along the case: sensor chamber | divider | stripboard compartment.
-// Y: stripboard against the front wall, then a rib, then the side bay with
-// the cell holder and transmitter in a row.
+// Y: stripboard against the front wall, then a rib, then the battery box.
+// The end bay, past the ends of both, holds the transmitter and spare wire.
 
 sens_ch = sens_l + 2*clr + sens_air;            // sensor chamber length
 main_x0 = sens_ch + wall;                       // start of main compartment
-main_l  = max(vero_l, cell_l + tx_l + 2) + 2*clr;
-rib_t   = 1.2;                                  // board / bay separator
-bay_w   = max(cell_w, tx_w) + 2*clr;
+rib_t   = 1.2;                                  // ribs between the parts
+rib_h   = vero_under + vero_t + 2;
+parts_l = max(vero_l, batt_l) + 2*clr;          // board and battery box
+end_w   = tx_h + 2*clr + lead_room;             // end bay
+main_l  = parts_l + rib_t + end_w;
+bay_w   = batt_w + 2*clr;
 bay_y0  = vero_w + 2*clr + rib_t;
 
 in_x = main_x0 + main_l;
 in_y = max(bay_y0 + bay_w, sens_w + 2*clr + 6);
-in_z = max(vero_under + vero_t + vero_top, cell_h, tx_h) + 1;
+// the battery box reaches the walls, so it has to clear the lid lip too
+in_z = max(vero_under + vero_t + vero_top + 1, batt_h + lip_h + 0.5, tx_w + lip_h + 0.5);
 r_in = max(r_out - wall, 0.5);
 
 out_x = in_x + 2*wall;
@@ -82,6 +105,8 @@ out_z = floor_t + in_z;
 
 wire_notch_w = 6;   // gap in the lid rib for the four sensor wires
 wire_notch_h = 2;
+
+assert(!coil || tx_coil_l + 2*clr <= in_y, "transmitter and coil are longer than the end bay");
 
 echo(str("Outer size (base + lid): ", out_x, " x ", out_y, " x ",
          out_z + lid_t, " mm"));
@@ -122,6 +147,26 @@ module plate_slots(x0, x1, y0, y1, z, t) {
             cube([vent_w, y1 - y0, t + 2]);
 }
 
+// Snap ridge along X, sticking out d towards -Y from the plane y = 0, centred
+// on the origin. 45 degree faces, so it prints either way up.
+module snap_ridge(len, d) {
+    hull() {
+        translate([-len / 2, -EPS, -d - 0.1]) cube([len, 2 * EPS, 2 * d + 0.2]);
+        translate([-len / 2 + d, -d, -0.1]) cube([len - 2 * d, EPS, 0.2]);
+    }
+}
+
+// Ridges at every snap position, on a rectangle inset by `gap` from the
+// cavity walls: two on each long wall and one at the sensor end. All are clear
+// of the divider and corners, where the walls are too stiff to give.
+module snaps(len, d, gap) {
+    for (x = [main_x0 + main_l * 0.25, main_x0 + main_l * 0.75]) {
+        translate([x, gap, 0]) snap_ridge(len, d);
+        translate([x, in_y - gap, 0]) rotate(180) snap_ridge(len, d);
+    }
+    translate([gap, in_y / 2, 0]) rotate(-90) snap_ridge(len, d);
+}
+
 // ------------------------------------------------------------------ base --
 // Origin is the inner front-left corner of the cavity at floor level, so the
 // shell spans x -wall..in_x+wall, y -wall..in_y+wall, z -floor_t..in_z.
@@ -146,8 +191,16 @@ module base() {
 
         // antenna slot, open from the top, in the far end wall beside the
         // transmitter; the wire sits below the lid lip
-        translate([in_x - 1, bay_y0 + bay_w / 2 - ant_d / 2, in_z - lip_h - 3])
+        if (!coil) translate([in_x - 1, bay_y0 + bay_w / 2 - ant_d / 2, in_z - lip_h - 3])
             cube([wall + 2, ant_d, lip_h + 4]);
+
+        // grooves for the lid snaps
+        translate([0, 0, in_z - snap_z])
+            snaps(snap_l + 2 * snap_clr + 0.4, snap_catch + snap_clr, 0);
+
+        // slot to lever the lid off
+        translate([in_x + wall - pry_d, in_y / 2 - pry_w / 2, in_z - pry_h])
+            cube([pry_d + 1, pry_w, pry_h + 1]);
     }
 
     // divider between sensor chamber and electronics; stops lip_h short of
@@ -155,17 +208,20 @@ module base() {
     translate([sens_ch, 0, 0]) cube([wall, in_y, in_z - lip_h]);
 
     // stripboard: four corner standoffs, trapped by the front wall, the
-    // divider, the far end wall and the rib
+    // divider, the rib and the end stop
     for (x = [0, vero_l - 4], y = [0, vero_w - 4])
         translate([main_x0 + clr + x, clr + y, 0]) cube([4, 4, vero_under]);
 
-    // rib between stripboard and side bay
+    // rib between stripboard and battery box
     translate([main_x0, vero_w + 2*clr, 0])
-        cube([main_l, rib_t, vero_under + vero_t + 2]);
+        cube([parts_l + rib_t, rib_t, rib_h]);
 
-    // low stop between cell holder and transmitter
-    translate([main_x0 + clr + cell_l + clr, bay_y0, 0])
-        cube([1.2, bay_w, 3]);
+    // end stops for the stripboard and the battery box. The second also keeps
+    // the transmitter upright; the gaps beside it are for the battery leads.
+    translate([main_x0 + vero_l + 2*clr, vero_w / 2 + clr - 5, 0])
+        cube([rib_t, 10, rib_h]);
+    translate([main_x0 + batt_l + 2*clr, bay_y0 + bay_w / 2 - tx_l / 2, 0])
+        cube([rib_t, tx_l, rib_h]);
 
     // two rails to lift the sensor off the vented floor
     for (y = [in_y / 2 - sens_w / 2 + 1, in_y / 2 + sens_w / 2 - 2])
@@ -204,6 +260,9 @@ module lid() {
                  max(r_in - fit - lip_t, 0.3));
     }
 
+    // snap bumps
+    translate([0, 0, lid_t + snap_z]) snaps(snap_l, fit + snap_catch, fit);
+
     // rib that meets the top of the divider, with a notch for the wires
     translate([0, 0, lid_t]) difference() {
         translate([sens_ch, fit + lip_t, 0])
@@ -222,9 +281,14 @@ module parts_ghost() {
             cube([10, 10, vero_top]);
     }
     color("silver") translate([main_x0 + clr, bay_y0 + clr, 0])
-        cube([cell_l, cell_w, cell_h]);
-    color("green") translate([main_x0 + clr + cell_l + 2*clr + 1.2, bay_y0 + clr, 0])
-        cube([tx_l, tx_w, tx_h]);
+        cube([batt_l, batt_w, batt_h]);
+    if (coil) translate([in_x - clr - tx_h, (in_y - tx_coil_l) / 2, 0]) {
+        color("green") cube([tx_h, 16, tx_w]);
+        color("orange") translate([tx_h / 2, 16, tx_w / 2]) rotate([-90, 0, 0])
+            cylinder(d = 5, h = tx_coil_l - 16);
+    } else color("green")
+        translate([in_x - clr - tx_h, bay_y0 + bay_w / 2 - tx_l / 2, 0])
+            cube([tx_h, tx_l, tx_w]);
     color("purple") translate([clr + sens_air / 2, in_y / 2 - sens_w / 2, 3])
         cube([sens_l, sens_w, 1.6]);
 }

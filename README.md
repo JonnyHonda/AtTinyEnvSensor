@@ -60,5 +60,5 @@ pio run -t upload && pio device monitor
 | `digispark/` | Test node on a Digispark board, flashed over USB (see its [README](digispark/README.md)) |
 | `hardware/` | PCB schematic (EAGLE and KiCad) for EasyEDA, footprints, renders |
 | `test/` | PC test of the Manchester decoder against noisy, jittered signals |
-| `poc/` | Proof-of-concept extras for the stripboard build (3D-printable case) |
+| `poc/` | [3D-printable cases](poc/README.md) for the stripboard node and the receiver |
 | `docs/` | Documentation |

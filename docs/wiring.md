@@ -145,6 +145,8 @@ from the left and rows A–T from the top, **viewed from the component side**.
 The drawing is made by `hardware/gen_receiver.py`, which also checks every
 connection.
 
+There is a [printable case](../poc/README.md#case-for-the-receiver) for this board.
+
 It is drawn for the 38-pin AZ-Delivery ESP32 DevKit. **Check two things on your
 own parts before soldering:**
 
