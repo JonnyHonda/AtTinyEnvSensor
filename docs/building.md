@@ -64,6 +64,11 @@ only the readings that node sent:
 {"seq":12,"temperature":21.53,"humidity":45.20,"battery":2.981}
 ```
 
+If a [GY-21 is fitted to the receiver board](wiring.md#optional-gy-21-sensor),
+it appears as a device "ATtiny receiver" with Temperature and Humidity, read
+once a minute and published on `attiny_th/receiver/state`. With no sensor, the
+receiver just carries on without it.
+
 The serial monitor logs every decoded packet, which is the quickest way to
 check the radio link.
 
@@ -136,3 +141,4 @@ It feeds the receiver's decoder 20,000 simulated packets, each with a random
 mix of readings, adding clock error, pulse distortion, jitter and noise. It
 checks that clean packets decode and parse back to the readings sent, that
 corrupted ones are rejected, and that malformed packet bodies are dropped.
+It also checks the conversions for the receiver's own sensor.

@@ -9,6 +9,7 @@
 #include <random>
 #include <vector>
 #include "decoder.h"
+#include "htu21d.h"
 #include "packet.h"
 
 struct P { uint8_t level; double us; };
@@ -120,6 +121,19 @@ static bool malformedRejected()
     return parsePacket(pkt, len, sp) && sp.present == 0 && sp.batteryMv == 3000;
 }
 
+// The receiver's own sensor: CRC examples from Sensirion's SHT2x CRC note, a
+// data line stuck low or high, a corrupted byte and the humidity limits.
+static bool roomSensorOk()
+{
+    const uint8_t t[3] = {0x68, 0x3A, 0x7C}, rh[3] = {0x4E, 0x85, 0x6B};
+    const uint8_t low[3] = {0, 0, 0}, high[3] = {0xFF, 0xFF, 0xFF}, bad[3] = {0x68, 0x3B, 0x7C};
+    uint16_t rawT, rawRh, raw;
+    return htu21dRaw(t, rawT) && htu21dTemperature(rawT) == 2468
+        && htu21dRaw(rh, rawRh) && htu21dHumidity(rawRh) == 3233
+        && !htu21dRaw(low, raw) && !htu21dRaw(high, raw) && !htu21dRaw(bad, raw)
+        && htu21dHumidity(4) == 0 && htu21dHumidity(0xFFFC) == 10000;
+}
+
 int main()
 {
     std::mt19937 rng(1234);
@@ -176,7 +190,9 @@ int main()
     printf("decoded packets parsed:     %d / %d\n", parsed, clean);
     printf("corrupted packets accepted: %d / %d\n", falseAccepts, corrupted);
     printf("malformed bodies rejected:  %s\n", malformedOk ? "yes" : "NO");
-    bool pass = decoded == clean && parsed == clean && falseAccepts == 0 && malformedOk;
+    bool roomOk = roomSensorOk();
+    printf("receiver's own sensor:      %s\n", roomOk ? "ok" : "WRONG");
+    bool pass = decoded == clean && parsed == clean && falseAccepts == 0 && malformedOk && roomOk;
     puts(pass ? "PASS" : "FAIL");
     return pass ? 0 : 1;
 }

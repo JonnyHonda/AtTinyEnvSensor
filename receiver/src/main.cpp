@@ -1,7 +1,8 @@
 // ESP32 receiver: decodes 433 MHz packets from the ATtiny sensor nodes and
 // publishes them to MQTT with Home Assistant auto-discovery. Each node's
 // readings (temperature, humidity, pressure, wind, rain...) are announced to
-// Home Assistant the first time the node sends them.
+// Home Assistant the first time the node sends them. An optional GY-21 on the
+// receiver itself is reported as "ATtiny receiver".
 //
 // Wiring: RXB6 VCC -> 3V3, GND -> GND, DATA -> GPIO4, 17.3 cm wire antenna.
 // SRX882: same, plus CS -> 3V3 (see docs/wiring.md).
@@ -13,6 +14,7 @@
 
 #include "decoder.h"
 #include "packet.h"
+#include "roomsensor.h"
 #include "secrets.h"
 #ifdef LOOPBACK_TEST
 #include "loopback.h"
@@ -96,26 +98,28 @@ struct NodeState {
     uint32_t lastMs = 0;
 };
 static NodeState nodes[256];
+static bool roomAnnounced = false;
 
-static void publishDiscovery(uint8_t id, const Entity &e)
+// `id` is the node number, or "receiver" for the receiver's own sensor.
+static void publishDiscovery(const char *id, const char *name, const char *model, const Entity &e)
 {
     char topic[96];
     char payload[640];
     char deviceClass[48] = "";
     if (e.deviceClass)
         snprintf(deviceClass, sizeof(deviceClass), "\"device_class\":\"%s\",", e.deviceClass);
-    snprintf(topic, sizeof(topic), "homeassistant/sensor/attiny_th_%u/%s/config", id, e.key);
+    snprintf(topic, sizeof(topic), "homeassistant/sensor/attiny_th_%s/%s/config", id, e.key);
     snprintf(payload, sizeof(payload),
-             "{\"name\":\"%s\",\"unique_id\":\"attiny_th_%u_%s\","
-             "\"state_topic\":\"attiny_th/%u/state\","
+             "{\"name\":\"%s\",\"unique_id\":\"attiny_th_%s_%s\","
+             "\"state_topic\":\"attiny_th/%s/state\","
              "\"value_template\":\"{{ value_json.%s }}\","
              "%s\"unit_of_measurement\":\"%s\","
              "\"state_class\":\"%s\",\"expire_after\":%lu,"
-             "\"device\":{\"identifiers\":[\"attiny_th_%u\"],"
-             "\"name\":\"ATtiny sensor %u\",\"model\":\"ATtiny sensor node\","
+             "\"device\":{\"identifiers\":[\"attiny_th_%s\"],"
+             "\"name\":\"%s\",\"model\":\"%s\","
              "\"manufacturer\":\"DIY\"}}",
              e.name, id, e.key, id, e.key, deviceClass, e.unit, e.stateClass,
-             (unsigned long)EXPIRE_AFTER_S, id, id);
+             (unsigned long)EXPIRE_AFTER_S, id, name, model);
     mqtt.publish(topic, payload, true);
 }
 
@@ -124,9 +128,12 @@ static void announce(const SensorPacket &sp)
 {
     uint16_t have = sp.present | (sp.batteryMv ? BATTERY : 0);
     NodeState &n = nodes[sp.node];
+    char id[4], name[20];
+    snprintf(id, sizeof(id), "%u", sp.node);
+    snprintf(name, sizeof(name), "ATtiny sensor %u", sp.node);
     for (const Entity &e : ENTITIES) {
         if ((have & e.bit) && !(n.announced & e.bit)) {
-            publishDiscovery(sp.node, e);
+            publishDiscovery(id, name, "ATtiny sensor node", e);
             n.announced |= e.bit;
         }
     }
@@ -148,6 +155,7 @@ static void ensureConnected()
         Serial.println("MQTT connected");
         for (auto &n : nodes)
             n.announced = 0;    // re-announce in case the broker lost retained config
+        roomAnnounced = false;
     } else {
         Serial.printf("MQTT connect failed, rc=%d\n", mqtt.state());
     }
@@ -220,6 +228,31 @@ static void handlePacket(const uint8_t *pkt, uint8_t pktLen)
     mqtt.publish(topic, payload);
 }
 
+// --- Receiver's own sensor ----------------------------------------------------
+
+static void handleRoomSensor()
+{
+    int16_t temp;
+    uint16_t rh;
+    if (!roomSensorPoll(temp, rh))
+        return;
+
+    char payload[64];
+    snprintf(payload, sizeof(payload), "{\"temperature\":%.2f,\"humidity\":%.2f}",
+             temp / 100.0, rh / 100.0);
+    Serial.printf("receiver: %s\n", payload);
+
+    if (!mqtt.connected())
+        return;
+    if (!roomAnnounced) {
+        for (const Entity &e : ENTITIES)
+            if (e.bit & (SensorPacket::TEMPERATURE | SensorPacket::HUMIDITY))
+                publishDiscovery("receiver", "ATtiny receiver", "ESP32 receiver", e);
+        roomAnnounced = true;
+    }
+    mqtt.publish("attiny_th/receiver/state", payload);
+}
+
 // --- Main ---------------------------------------------------------------------
 
 static ManchesterDecoder decoder;
@@ -238,6 +271,7 @@ void setup()
 
     pinMode(RX_PIN, INPUT);
     lastEdgeUs = micros();
+    roomSensorBegin();
     attachInterrupt(digitalPinToInterrupt(RX_PIN), onEdge, CHANGE);
 
 #ifdef LOOPBACK_TEST
@@ -272,6 +306,7 @@ void loop()
 
     ensureConnected();
     mqtt.loop();
+    handleRoomSensor();
 
 #ifdef LOOPBACK_TEST
     loopbackLoop();

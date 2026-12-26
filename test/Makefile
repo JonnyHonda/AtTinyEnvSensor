@@ -5,7 +5,7 @@ test: test_decoder
 	./test_decoder
 
 SRCS = ../receiver/src/decoder.cpp ../receiver/src/packet.cpp
-HDRS = ../receiver/src/decoder.h ../receiver/src/packet.h ../common/protocol.h
+HDRS = ../receiver/src/decoder.h ../receiver/src/packet.h ../receiver/src/htu21d.h ../common/protocol.h
 
 test_decoder: test_decoder.cpp $(SRCS) $(HDRS)
 	$(CXX) $(CXXFLAGS) -o $@ test_decoder.cpp $(SRCS)

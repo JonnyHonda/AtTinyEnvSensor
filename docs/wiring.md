@@ -163,7 +163,7 @@ own parts before soldering:**
 |---|---|---|---|
 | 9 | B to T | 19 | Under the ESP32, between its headers |
 | 16 | C, D, E, F, G, M, O | 7 | Frees those strips for the RXB6 and JP1 |
-| 16 | R, S, T | 3 | Keeps the ESP32's flash pins off long strips |
+| 16 | R, S, T | 3 | Keeps the ESP32's flash pins off long strips. **Essential with the GY-21** |
 | 25 | I | 1 | Keeps the antenna strip short |
 
 Do **not** cut row A, or rows B, H, K or N at column 16. From the copper side
@@ -181,8 +181,12 @@ the **right**.
 | 5 | C19 | M19 | RXB6 DATA to JP1 |
 | 6 | K18 | O18 | GPIO5 to JP1 |
 | 7 | B22 | H22 | The two GND strips |
+| 8 | F23 | T23 | 3V3 to the GY-21's VIN |
+| 9 | H17 | S17 | GND to the GY-21 |
+| 10 | L24 | R24 | GPIO17 to the GY-21's SCL |
 
-Use insulated wire for links 2, 5, 6 and 7, which cross other strips.
+Links 8 to 10 are only for the optional [GY-21 sensor](#optional-gy-21-sensor).
+Use insulated wire for links 2 and 5 to 10, which cross other strips.
 
 #### Components
 
@@ -193,6 +197,7 @@ Use insulated wire for links 2, 5, 6 and 7, which cross other strips.
 | JP1 | 3-pin header and jumper | M21–O21 | DATA, GPIO4, GPIO5 |
 | C1 | 10 µF | A20 (+), B20 (−) | |
 | C2 | 100 nF | F25, H25 | |
+| U2 | GY-21 sensor (optional) in a 4-way female header | Q29–T29 | SDA at Q29, VIN at T29 |
 | Antenna | 17.3 cm wire | I29 | Keep it straight and away from the ESP32 |
 
 #### Using an SRX882 instead
@@ -212,9 +217,34 @@ B27–I27 and use jumper wires, going by the labels printed on the module:
 Never connect anything to the ESP32's SD0–SD3, CMD or CLK pins (rows Q to T):
 its flash chip uses them.
 
+#### Optional GY-21 sensor
+
+A GY-21 (HTU21D, SHT21 or Si7021) fits in the bottom-right corner, so the
+receiver can measure its own room. It needs links 8 to 10 and no extra cuts, so
+it can be added to a finished board. The receiver finds it by itself and shows it
+in [Home Assistant](building.md#home-assistant) as "ATtiny receiver".
+
+| GY-21 | Hole | ESP32 |
+|---|---|---|
+| SDA | Q29 | GPIO15, straight along row Q |
+| SCL | R29 | GPIO17 (link 10) |
+| GND | S29 | GND (link 9) |
+| VIN | T29 | 3V3 (link 8) |
+
+- Lay it flat with the chip side up and its body to the **left** of the pins.
+  Check the labels read SDA, SCL, GND, VIN from top to bottom, as some boards
+  use another order.
+- GPIO15 is a strapping pin, but the GY-21's pull-up holds it high, which is
+  its normal level at boot.
+- The ESP32 warms the air around it, so expect readings a little high.
+- Before adding links 8 to 10, check that the three cuts at R16, S16 and T16 are
+  clean. A bridge there would connect the ESP32's flash pins to power or ground.
+- After adding them, S29 (GND) must not beep to T29 (3V3). Then plug in USB and
+  check that T29 to S29 reads **+3.3 V** before fitting the sensor.
+
 #### Checks before first use
 
-With the ESP32 and RXB6 out, check with a meter:
+With the ESP32, GY-21 and RXB6 out, check with a meter:
 
 1. **No shorts.** These must not beep to each other: 3V3 (A1), GND (B17), DATA
    (M21), GPIO4 (N21), GPIO5 (O21) and ANT (I29).

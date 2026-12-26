@@ -42,6 +42,11 @@ JP_COL, JP_TOP = 21, "M"    # 3-pin jumper: DATA, GPIO4, GPIO5
 JP1 = ["DATA", "GPIO4", "GPIO5"]
 ANT = (29, "I")
 
+# Optional GY-21 (HTU21D/SHT21/Si7021) breakout, flat with its chip side up and
+# its body to the left of the pins. SDA lands straight on GPIO15's strip.
+GY_COL, GY_TOP = 29, "Q"
+GY21 = ["SDA", "SCL", "GND", "VIN"]
+
 CUTS = ([(9, r) for r in "BCDEFGHIJKLMNOPQRST"]     # between the ESP32's headers
         + [(16, r) for r in "CDEFGMO"]              # frees the strips used on the right
         + [(16, r) for r in "RST"]                  # keeps the flash pins' strips short
@@ -56,6 +61,9 @@ LINKS = [
     (19, "C", "M", "RXB6 DATA to JP1"),
     (18, "K", "O", "GPIO5 to JP1"),
     (22, "B", "H", "the two GND strips"),
+    (23, "F", "T", "3V3 to GY-21 VIN"),
+    (17, "H", "S", "GND to GY-21"),
+    (24, "L", "R", "GPIO17 to GY-21 SCL"),
 ]
 
 # (ref, value, column, from row, to row): from row is + for C1.
@@ -84,13 +92,15 @@ def check(left, cuts=CUTS, links=LINKS):
         join((c, r1), (c, r2))
 
     # every part's pins, with the net each must be on (None: on its own)
-    esp = {"3V3": "3V3", "GND": "GND", "G4": "GPIO4", "G5": "GPIO5"}
+    esp = {"3V3": "3V3", "GND": "GND", "G4": "GPIO4", "G5": "GPIO5",
+           "G15": "SDA", "G17": "SCL"}
     rx = {"GND": "GND", "VCC": "3V3", "DATA": "DATA", "ANT": "ANT"}
     pins = [(f"ESP32 left {n}", h, esp.get(n)) for n, h in down(ESP_LEFT, left, ESP_TOP)]
     pins += [(f"ESP32 right {n}", h, esp.get(n)) for n, h in down(ESP_RIGHT, ESP_R, ESP_TOP)]
     pins += [(f"RXB6 {n} at {h[1]}", h, rx.get(n)) for n, h in down(RXB6, RX_COL, RX_TOP)]
     pins += [(f"JP1 {n}", h, n) for n, h in down(JP1, JP_COL, JP_TOP)]
     pins += [("antenna", ANT, "ANT")]
+    pins += [(f"GY-21 {n}", h, "3V3" if n == "VIN" else n) for n, h in down(GY21, GY_COL, GY_TOP)]
     for ref, _, c, r1, r2 in CAPS:
         pins += [(f"{ref} +", (c, r1), "3V3"), (f"{ref} -", (c, r2), "GND")]
 
@@ -129,7 +139,7 @@ def draw():
     width, height = X(COLS) + 130, bottom + 132
     add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
         f'height="{height}" font-family="Helvetica, Arial, sans-serif">')
-    add('<title>Receiver test board: ESP32 DevKit and RXB6 on stripboard</title>')
+    add('<title>Receiver test board: ESP32 DevKit, RXB6 and GY-21 on stripboard</title>')
     add(f'<rect width="{width}" height="{height}" rx="8" fill="#ffffff"/>')
     add(f'<rect x="48" y="78" width="{right-48}" height="{bottom-78}" rx="4" fill="#f3e9d2" stroke="#b59b6a"/>')
     for r in ROWS:
@@ -150,7 +160,7 @@ def draw():
     add(f'<rect x="{mid-34}" y="{b-26}" width="68" height="38" rx="3" fill="#8c959f" stroke="#57606a"/>')
     text(mid, b - 3, "USB", 11, "middle", "#ffffff")
     text(X(11), Y("L") - 12, "A1 ESP32", 12, "middle", bold=True)
-    used = {"3V3", "GND", "G4", "G5"}
+    used = {"3V3", "GND", "G4", "G5", "G15", "G17"}
     for name, (c, row) in down(ESP_LEFT, ESP_L[0], ESP_TOP):
         add(f'<rect x="{X(c)-5}" y="{Y(row)-5}" width="10" height="10" fill="#d4a72c"/>')
         add(f'<circle cx="{X(ESP_L[1])}" cy="{Y(row)}" r="6" fill="none" stroke="#bf8700" stroke-width="1.5"/>')
@@ -181,9 +191,16 @@ def draw():
     for name, (c, row) in down(JP1, JP_COL, JP_TOP):
         add(f'<rect x="{x-4}" y="{Y(row)-4}" width="8" height="8" fill="#d4a72c"/>')
         text(x + 17, Y(row) + 4, name, 11, bold=True)
-    text(x + 75, Y("M") + 4, "M-N: receive (normal)", 11, fill="#57606a")
-    text(x + 75, Y("O") + 4, "N-O: loopback test", 11, fill="#57606a")
+    text(x + 102, Y("M") + 4, "M-N: receive (normal)", 11, fill="#57606a")
+    text(x + 102, Y("O") + 4, "N-O: loopback test", 11, fill="#57606a")
     text(x, Y("O") + 38, "JP1", 14, "middle", bold=True)
+    x = X(GY_COL)
+    add(f'<rect x="{x-4.1*P}" y="{Y("Q")-14}" width="{4.7*P}" height="{3*P+28}" rx="3" fill="#0a3069" fill-opacity="0.85"/>')
+    text(x - 2.6 * P, Y("R") + 8, "U2", 14, "middle", "#ffffff", True)
+    text(x - 2.6 * P, Y("S") - 4, "GY-21", 11, "middle", "#ffffff")
+    for name, (c, row) in down(GY21, GY_COL, GY_TOP):
+        add(f'<rect x="{x-4}" y="{Y(row)-4}" width="8" height="8" fill="#d4a72c"/>')
+        text(x - 9, Y(row) + 4, name, 10, "end", "#ffffff")
     for ref, value, c, r1, r2 in CAPS:
         x, y1, y2 = X(c), Y(r1), Y(r2)
         add(f'<path d="M{x} {y1}V{y2}" stroke="#57606a" stroke-width="2"/>')
